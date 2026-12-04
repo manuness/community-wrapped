@@ -1,0 +1,14 @@
+{
+  "name": "community-wrapped",
+  "description": "Community Wrapped: your year in the Genesys Community as a story. Unofficial, fan-made.",
+  "owner": {
+    "name": "manuness"
+  },
+  "plugins": [
+    {
+      "name": "community-wrapped",
+      "source": "./",
+      "description": "Your year in the Genesys Community as a story with music. Unofficial, fan-made, read-only."
+    }
+  ]
+}

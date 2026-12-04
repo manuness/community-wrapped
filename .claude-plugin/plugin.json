@@ -1,0 +1,10 @@
+{
+  "name": "community-wrapped",
+  "version": "1.0.0",
+  "description": "Your year in the Genesys Community as a story with music: Claude reads your own posts on community.genesys.com in your Chrome and opens your Wrapped. Unofficial, fan-made, read-only.",
+  "author": { "name": "manuness" },
+  "homepage": "https://manuness.github.io/community-wrapped/",
+  "repository": "https://github.com/manuness/community-wrapped",
+  "license": "MIT",
+  "keywords": ["genesys", "community", "wrapped", "year in review"]
+}

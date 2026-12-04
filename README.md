@@ -9,7 +9,23 @@ It reads your own activity on community.genesys.com and plays it back as 10–12
 your posts, your busiest month and days, where you hung out, your topic of the year, your most-liked post,
 your weekly rhythm, your milestones, your community archetype and a one-card summary of your year. Every card downloads as a 1080×1350 PNG, ready to post.
 
-## How to make yours (about 3 minutes)
+## Make yours with Claude (easiest)
+
+You need [Claude Code](https://claude.com/claude-code) (terminal or the Claude desktop app) with the
+[Claude in Chrome](https://claude.com/chrome) extension, and to be signed in on community.genesys.com in that Chrome.
+
+1. Install the skill:
+   ```
+   /plugin marketplace add manuness/community-wrapped
+   /plugin install community-wrapped@community-wrapped
+   ```
+   (or, in a terminal: `claude plugin marketplace add manuness/community-wrapped` and
+   `claude plugin install community-wrapped@community-wrapped`)
+2. Start a new Claude session and ask: **"Make my Community Wrapped"**.
+3. Claude opens the community in your Chrome, reads your posts (1–3 minutes) and opens your Wrapped.
+   Press **▶ Play**.
+
+## Or by hand, no Claude needed (about 3 minutes)
 
 1. Open **https://community.genesys.com** in Chrome or Edge and make sure you are **signed in**.
 2. Open the browser console: **F12** (or Ctrl+Shift+J / Cmd+Option+J) → **Console** tab.

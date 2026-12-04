@@ -209,7 +209,6 @@
       byWd, topWd, bigDays, dayMax, comms, streak, likes, mostLiked, mostDiscussed, qotm,
       topicScore, persona, points, ach: ach ? ach[1] + ' of ' + ach[2] : null, ribbons,
       first: items.length ? items[items.length - 1] : null,
-      titles: items.map(i => i.title.replace(/^RE:\s*/i, '')).slice(0, 60),
     };
   }
 
@@ -225,7 +224,6 @@
       mostLiked: post(S.mostLiked, S.mostLiked && { likes: S.mostLiked.likes, where: S.mostLiked.where }),
       mostDiscussed: post(S.mostDiscussed, S.mostDiscussed && { replies: S.mostDiscussed.replies }),
       first: post(S.first, {}), persona: S.persona, points: S.points, ach: S.ach, ribbons: S.ribbons,
-      titles: S.titles.slice(0, 40).map(t => t.slice(0, 120)),
     };
   }
   async function pack(o) {

@@ -1,6 +1,6 @@
 {
   "name": "community-wrapped",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Your year in the Genesys Community as a story with music: Claude reads your own posts on community.genesys.com in your Chrome and opens your Wrapped. Unofficial, fan-made, read-only.",
   "author": { "name": "manuness" },
   "homepage": "https://manuness.github.io/community-wrapped/",

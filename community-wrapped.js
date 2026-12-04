@@ -179,13 +179,21 @@
 
     // topics: simple keyword buckets over your titles and text
     const BUCKETS = [
-      ['AI & Virtual Agents', /\b(ava|avas|agentic|virtual agents?|bots?|copilot|ai|genai|llm|gpt|chatgpt|claude|gemini|generative)\b/],
-      ['Architect & Integrations', /\b(architect|flows?|data actions?|ivr|integrations?|api|sdk|cli|cx as code|webhook|lambda)\b/],
+      ['AI & Virtual Agents', /\b(ava|avas|agentic|virtual agents?|bots?|ai|genai|llm|gpt|chatgpt|claude|gemini|generative)\b/],
+      ['Agent Copilot & Assist', /\b(copilot|agent assist|agent copilot|next best actions?|suggested (responses?|replies)|auto ?summar\w*)\b/],
+      ['Knowledge & KB', /\b(knowledge|kbs?|knowledge bases?|faqs?|knowledge articles?)\b/],
+      ['Architect & Integrations', /\b(architect|flows?|data actions?|ivr|integrations?|webhooks?|lambda)\b/],
+      ['Developer & Platform API', /\b(apis?|platform api|sdks?|cli|cx as code|terraform|developers?|postman|python|javascript|node\.?js)\b/],
       ['WEM, WFM & Quality', /\b(wfm|workforce|schedul\w*|forecast\w*|adherence|quality|evaluations?|coaching|gamification|wem)\b/],
-      ['Reporting & Analytics', /\b(report\w*|analytics|dashboards?|metrics?|kpis?|speech and text|sentiment|insights?)\b/],
+      ['Reporting & Analytics', /\b(report\w*|analytics|dashboards?|metrics?|kpis?|insights?)\b/],
+      ['Speech & Text Analytics', /\b(speech and text|speech analytics|sta|transcri\w*|sentiment|topic spotting|topic miner|voice analytics)\b/],
       ['Routing & Telephony', /\b(routing|queues?|acd|telephony|trunks?|sip|edge|outbound|campaigns?|callbacks?)\b/],
-      ['Learning & Certifications', /\b(certif\w*|training|courses?|exams?|learning|beyond)\b/],
+      ['Journey & Predictive Engagement', /\b(journeys?|journey management|predictive engagement|predictive|action maps?|customer segments?)\b/],
       ['Digital Channels', /\b(messaging|web chat|webchat|whatsapp|sms|email|digital|social)\b/],
+      ['Admin & Security', /\b(admin\w*|security|sso|saml|oauth|permissions?|roles?|divisions?|mfa|audit\w*|compliance|gdpr|pci|lgpd)\b/],
+      ['AppFoundry & Partners', /\b(appfoundry|app foundry|premium apps?|marketplace|partners?|isvs?)\b/],
+      ['Sales & Pre-sales', /\b(sales|pre-?sales|rfps?|demos?|pocs?|proof of concept|licens\w*|pricing|deals?)\b/],
+      ['Learning & Certifications', /\b(certif\w*|training|courses?|exams?|learning|beyond)\b/],
     ];
     const topicScore = BUCKETS.map(([label, re]) => [label, items.filter(i => re.test((i.title + ' ' + i.body).toLowerCase())).length]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
     const casualShare = items.filter(i => /casual/i.test(i.where)).length / Math.max(1, n);
@@ -197,6 +205,14 @@
       'Routing & Telephony': ['The Routing Wizard', 'Queues, trunks and campaigns. You keep the conversations flowing to the right place.'],
       'Learning & Certifications': ['The Lifelong Learner', 'Certifications, courses and study paths. You came to learn and stayed to help others learn.'],
       'Digital Channels': ['The Channel Hopper', 'Messaging, chat and email. Wherever customers are, that is where your posts were.'],
+      'Agent Copilot & Assist': ['The Agent Ally', 'Copilot, agent assist and next best actions. You care about the human on the other side of the screen.'],
+      'Knowledge & KB': ['The Knowledge Keeper', 'Articles, answers and knowledge bases. You make sure the right answer is there before anyone asks.'],
+      'Developer & Platform API': ['The Code Crafter', 'SDKs, CLIs, CX as Code and the Platform API. If it can be automated, you already wrote the script.'],
+      'Speech & Text Analytics': ['The Conversation Decoder', 'Transcripts, sentiment and topics. You read between the lines of every conversation.'],
+      'Journey & Predictive Engagement': ['The Journey Mapper', 'Journeys, action maps and predictive engagement. You see the customer coming before they even reach out.'],
+      'Admin & Security': ['The Gatekeeper', 'Roles, permissions, SSO and security. You keep the org safe and the right doors open.'],
+      'AppFoundry & Partners': ['The Ecosystem Builder', 'AppFoundry, partners and premium apps. You know the best tool might already be out there.'],
+      'Sales & Pre-sales': ['The Deal Maker', 'Demos, POCs and RFPs. You turn what the platform can do into what the customer will buy.'],
     };
     let persona = ['The Community Regular', 'You showed up, joined the conversation and made the community a little better this year.'];
     if (casualShare >= 0.6) persona = ['The Community Heartbeat', 'Questions of the Month, hobbies and good vibes. You are the reason the community feels like a community.'];
